@@ -1,0 +1,12 @@
+{
+  // Static export served as Cloudflare Workers static assets (no Worker script,
+  // so requests are free and unmetered). Build with `npm run build` first.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "versa-growth-ventures",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}

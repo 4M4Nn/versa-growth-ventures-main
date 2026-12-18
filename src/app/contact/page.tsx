@@ -4,7 +4,7 @@ import { PAGE_COPY, PHONES, SITE, whatsappLink } from "@/lib/data"
 import { Container } from "@/components/shared/Container"
 import { PageHero } from "@/components/shared/PageHero"
 import { JsonLd } from "@/components/shared/JsonLd"
-import { ContactForm } from "@/components/sections/ContactForm"
+import { ContactFormFromUrl } from "@/components/sections/ContactFormFromUrl"
 
 const copy = PAGE_COPY.contact
 
@@ -14,11 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 }
 
-type Props = { searchParams: Promise<{ enquiry?: string | string[] }> }
-
-export default async function ContactPage({ searchParams }: Props) {
-  const { enquiry } = await searchParams
-  const defaultEnquiry = Array.isArray(enquiry) ? enquiry[0] : enquiry
+export default function ContactPage() {
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(SITE.address.mapQuery)}&output=embed`
 
   return (
@@ -30,7 +26,7 @@ export default async function ContactPage({ searchParams }: Props) {
           <h2 id="form-heading" className="mb-8 font-serif text-4xl leading-tight">
             {copy.formH2}
           </h2>
-          <ContactForm defaultEnquiry={defaultEnquiry} />
+          <ContactFormFromUrl />
         </section>
 
         <aside className="space-y-10 lg:col-span-4 lg:col-start-9">

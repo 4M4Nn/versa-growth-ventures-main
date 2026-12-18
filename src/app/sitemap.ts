@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next"
 import { BLOG_POSTS, LOGISTICS_PAGES, NEWS, SITE, TRADERS_PAGES, VENTURES } from "@/lib/data"
 
+export const dynamic = "force-static"
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date()
   const entry = (path: string, priority: number, changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"], lastModified: Date = now) => ({
