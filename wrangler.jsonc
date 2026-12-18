@@ -4,6 +4,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "versa-growth-ventures",
   "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "versagrowthventures.in", "custom_domain": true }],
   "assets": {
     "directory": "./out",
     "not_found_handling": "404-page",
